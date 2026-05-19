@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Terminal Control Mobile</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css">
+    <link rel="stylesheet" href="/mobile.css">
+  </head>
+  <body>
+    <div class="mobile-app" id="app">
+      <header class="mobile-topbar">
+        <div class="topbar-copy">
+          <div class="topbar-title-row">
+            <div class="topbar-title-group">
+              <p class="topbar-kicker">Terminal Control</p>
+              <h1>掌上终端台</h1>
+            </div>
+            <div class="topbar-auth-dropdown" id="auth-dropdown">
+              <button id="auth-dropdown-btn" class="auth-dropdown-btn" type="button">
+                <span id="auth-email-display">未登录</span>
+                <span class="auth-status-badge" id="auth-status-badge" hidden>已登录</span>
+                <span class="dropdown-arrow">▼</span>
+              </button>
+              <div class="auth-dropdown-panel" id="auth-dropdown-panel" hidden>
+                <div class="auth-dropdown-info">
+                  <p id="auth-dropdown-email"></p>
+                  <p id="auth-dropdown-meta"></p>
+                </div>
+                <button id="logout-button" class="ghost" type="button">退出登录</button>
+              </div>
+            </div>
+          </div>
+          <div class="topbar-status-row">
+            <span id="connection-status" class="status-pill">未连接</span>
+            <span id="remote-connection-status" class="status-pill">服务端状态未知</span>
+            <span id="notice-status" class="status-pill">ready</span>
+            <span id="active-pane-status" class="status-pill">未选择终端</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="orientation-banner" class="orientation-banner" hidden>
+        <div>
+          <strong>建议横屏使用</strong>
+          <p>当前页面会优先尝试横屏锁定，便于查看更多终端内容。</p>
+        </div>
+        <button id="landscape-lock-button" class="ghost" type="button">切到横屏</button>
+      </section>
+
+      <section class="mobile-auth floating" id="workspace-auth" hidden>
+        <div id="auth-backdrop" class="auth-backdrop"></div>
+        <div class="mobile-auth-content">
+          <h2 class="mobile-auth-title">邮箱登录</h2>
+          <p class="mobile-auth-hint">输入邮箱地址，收到验证码后完成登录</p>
+          <form id="request-code-form" class="mobile-auth-form">
+            <label>
+              <span>邮箱</span>
+              <input id="auth-email" type="email" autocomplete="username" placeholder="you@example.com" required>
+            </label>
+            <button type="submit">发送验证码</button>
+          </form>
+
+          <form id="verify-code-form" class="mobile-auth-form">
+            <label>
+              <span>验证码</span>
+              <input id="auth-code" type="text" inputmode="numeric" maxlength="6" placeholder="6 位数字" required>
+            </label>
+            <button type="submit">登录</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="floating-triggers" id="floating-triggers">
+        <button id="sessions-trigger" class="floating-trigger" type="button" title="会话列表" data-panel-open="sessions">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </button>
+        <button id="create-trigger" class="floating-trigger" type="button" title="新建会话" data-panel-open="create">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button id="command-trigger" class="floating-trigger" type="button" title="命令面板" data-panel-open="command">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 17 10 11 4 5"/>
+            <line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+        </button>
+        <button id="tabs-trigger" class="floating-trigger" type="button" title="终端标签" data-panel-open="tabs">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <main class="terminal-stage">
+        <div id="empty-terminal" class="empty-terminal">
+          <h2>还没有打开的终端</h2>
+          <p>先从"会话"里打开已有终端，或者在"新建"里创建一个。</p>
+        </div>
+        <section id="terminal-stack" class="terminal-stack"></section>
+        <div class="terminal-scroll-hint">
+          <button class="scroll-btn scroll-up" type="button" aria-label="向上滚动">↑</button>
+          <button class="scroll-btn scroll-down" type="button" aria-label="向下滚动">↓</button>
+        </div>
+      </main>
+
+      <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+      <section id="mobile-sheet" class="mobile-sheet" hidden aria-hidden="true">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <header class="sheet-header">
+          <h2 id="sheet-title">会话</h2>
+          <button id="sheet-close" class="ghost" type="button">关闭</button>
+        </header>
+
+        <div class="sheet-body">
+          <section class="sheet-view" data-panel="sessions">
+            <div id="sessions-auth-hint" class="section-hint" hidden>
+              <p id="sessions-auth-hint-text">请先完成邮箱验证码登录后查看设备和会话。</p>
+              <button class="ghost section-hint-action" data-focus-auth type="button">去登录</button>
+            </div>
+            <label class="stack-field">
+              <span>搜索会话</span>
+              <input id="session-search" type="search" placeholder="按标题、路径、命令、设备过滤">
+            </label>
+            <p id="session-search-summary" class="sheet-summary">全部会话</p>
+            <label id="agent-filter-field" class="stack-field">
+              <span>设备过滤</span>
+              <select id="agent-filter"></select>
+            </label>
+            <div id="machine-list" class="machine-list"></div>
+          </section>
+
+          <section class="sheet-view" data-panel="create" hidden>
+            <div id="create-auth-hint" class="section-hint" hidden>
+              <p id="create-auth-hint-text">请先完成邮箱验证码登录。</p>
+              <button class="ghost section-hint-action" data-focus-auth type="button">去登录</button>
+            </div>
+            <form id="create-session-form" class="create-form">
+              <label id="create-machine-field" class="stack-field">
+                <span>设备</span>
+                <select id="new-session-machine" name="machineId"></select>
+              </label>
+              <label class="stack-field">
+                <span>标题</span>
+                <input id="new-session-title" name="title" placeholder="例如：部署窗口" required>
+              </label>
+              <label class="stack-field">
+                <span>命令行</span>
+                <input id="new-session-shell" name="shell" list="shell-options" placeholder="pwsh / bash / zsh">
+              </label>
+              <p id="new-session-shell-hint" class="field-hint">将按当前设备平台提供推荐命令行。</p>
+              <label class="stack-field">
+                <span>工作目录</span>
+                <input id="new-session-cwd" name="cwd" placeholder="D:\ 或 /">
+              </label>
+              <div class="create-grid">
+                <label class="stack-field">
+                  <span>列数</span>
+                  <input id="new-session-cols" name="cols" type="number" min="40" value="140">
+                </label>
+                <label class="stack-field">
+                  <span>行数</span>
+                  <input id="new-session-rows" name="rows" type="number" min="20" value="40">
+                </label>
+              </div>
+              <button class="submit-button" type="submit">创建会话</button>
+            </form>
+            <datalist id="shell-options"></datalist>
+          </section>
+
+          <section class="sheet-view" data-panel="command" hidden>
+            <div class="command-sheet-section">
+              <div class="command-sheet-input">
+                <textarea id="command-input" rows="3" placeholder="输入命令或文本，发送到当前终端"></textarea>
+                <div class="command-sheet-actions">
+                  <button id="send-input-button" type="button" class="primary">发送</button>
+                  <button id="send-line-button" class="ghost" type="button">发送并回车</button>
+                  <button id="send-enter-button" class="ghost" type="button">回车</button>
+                </div>
+              </div>
+              <div class="command-sheet-shortcuts">
+                <p class="shortcuts-label">快捷键</p>
+                <div class="shortcut-grid">
+                  <button data-shortcut="ctrl-c" type="button">Ctrl+C</button>
+                  <button data-shortcut="ctrl-l" type="button">Ctrl+L</button>
+                  <button data-shortcut="backspace" type="button">Backspace</button>
+                  <button data-shortcut="tab" type="button">Tab</button>
+                  <button data-shortcut="esc" type="button">Esc</button>
+                  <button data-shortcut="up" type="button">↑</button>
+                  <button data-shortcut="down" type="button">↓</button>
+                  <button data-shortcut="left" type="button">←</button>
+                  <button data-shortcut="right" type="button">→</button>
+                  <button data-shortcut="home" type="button">Home</button>
+                  <button data-shortcut="end" type="button">End</button>
+                  <button data-shortcut="pgup" type="button">PgUp</button>
+                  <button data-shortcut="pgdn" type="button">PgDn</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="sheet-view" data-panel="tabs" hidden>
+            <p id="tabs-summary" class="sheet-summary">已打开的终端</p>
+            <div id="open-tab-list" class="open-tab-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div id="history-modal-backdrop" class="history-modal-backdrop" hidden></div>
+    <section id="history-modal" class="history-modal" hidden aria-hidden="true">
+      <header class="history-modal-header">
+        <div>
+          <h2 id="history-modal-title">终端历史</h2>
+          <p id="history-modal-meta">正在准备历史内容...</p>
+        </div>
+        <div class="history-modal-actions">
+          <button id="history-modal-more" class="ghost" type="button" hidden>加载更早</button>
+          <button id="history-modal-close" class="ghost" type="button">关闭</button>
+        </div>
+      </header>
+      <pre id="history-modal-content" class="history-modal-content">等待加载历史内容...</pre>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+    <script src="/config.js"></script>
+    <script src="/mobile.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "server": {
+    "url": "ws://127.0.0.1:3000/ws/agent"
+  },
+  "machine": {
+    "machineId": "test-client-001"
+  },
+  "user": {
+    "email": "test@example.com"
+  },
+  "client": {
+    "displayName": "test-client-dev"
+  },
+  "identity": {
+    "bootstrapSecret": "",
+    "deviceToken": "",
+    "messageSecret": ""
+  },
+  "ui": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 3080
+  },
+  "sessions": []
+}

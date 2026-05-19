@@ -1,0 +1,18 @@
+[Unit]
+Description=Terminal CT Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{USER_NAME}}
+Group={{GROUP_NAME}}
+WorkingDirectory={{APP_DIR}}
+ExecStart={{EXEC_START}}
+Restart=always
+RestartSec=3
+Environment=HOME={{HOME_DIR}}
+Environment=TERMINAL_CT_HOME={{TERMINAL_CT_HOME}}
+
+[Install]
+WantedBy=multi-user.target

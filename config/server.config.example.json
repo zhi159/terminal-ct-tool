@@ -1,0 +1,47 @@
+{
+  "port": 3000,
+  "trustedIps": ["127.0.0.1", "192.168.1.0/24", "10.0.0.0/8"],
+  "historyLimitBytes": 5242880,
+  "ui": {
+    "maxOpenPanes": 4,
+    "historyPreviewBytes": 65536,
+    "historyPageBytes": 131072
+  },
+  "sessionDefaults": {
+    "cols": 140,
+    "rows": 40
+  },
+  "auth": {
+    "mode": "identity",
+    "agentToken": "",
+    "allowedEmails": [],
+    "devBypassAuth": false,
+    "codeTtlMs": 600000,
+    "sessionTtlMs": 43200000,
+    "requestCooldownMs": 60000,
+    "maxVerifyAttempts": 5
+  },
+  "access": {
+    "maxDevicesPerEmail": 10,
+    "defaultUserTtlMs": 315360000000,
+    "defaultDeviceTtlMs": 315360000000,
+    "auditMaxEntries": 5000
+  },
+  "publicRegistration": {
+    "enabled": true
+  },
+  "share": {
+    "defaultTtlMs": 14400000,
+    "maxTtlMs": 604800000,
+    "maxActiveSharesPerSession": 5,
+    "maxActiveSharesPerUser": 20
+  },
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 465,
+    "secure": true,
+    "user": "you@example.com",
+    "pass": "app-password",
+    "from": "Terminal CT <you@example.com>"
+  }
+}

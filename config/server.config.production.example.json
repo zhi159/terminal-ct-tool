@@ -1,0 +1,42 @@
+{
+  "port": 3000,
+  "agentToken": "replace-with-a-long-random-agent-token",
+  "trustedIps": [
+    "198.51.100.23",
+    "203.0.113.42",
+    "10.0.0.0/8"
+  ],
+  "historyLimitBytes": 10485760,
+  "ui": {
+    "maxOpenPanes": 4,
+    "historyPreviewBytes": 65536,
+    "historyPageBytes": 131072
+  },
+  "sessionDefaults": {
+    "cols": 140,
+    "rows": 40
+  },
+  "auth": {
+    "allowedEmails": [],
+    "codeTtlMs": 600000,
+    "sessionTtlMs": 43200000,
+    "requestCooldownMs": 60000,
+    "maxVerifyAttempts": 5
+  },
+  "access": {
+    "defaultUserTtlMs": 315360000000,
+    "defaultDeviceTtlMs": 315360000000,
+    "auditMaxEntries": 5000
+  },
+  "publicRegistration": {
+    "enabled": true
+  },
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 465,
+    "secure": true,
+    "user": "you@example.com",
+    "pass": "replace-with-smtp-app-password",
+    "from": "Terminal CT <you@example.com>"
+  }
+}

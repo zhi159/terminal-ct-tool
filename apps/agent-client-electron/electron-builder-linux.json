@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.terminalct.agentclient",
+  "productName": "Terminal CT",
+  "directories": {
+    "output": "dist/electron",
+    "buildResources": "apps/agent-client-electron/build"
+  },
+  "files": [
+    "apps/agent-client-electron/**/*",
+    "public/**/*",
+    "src/**/*",
+    "config/**/*",
+    "!config/*.json",
+    "package.json",
+    "node_modules/node-pty/**/*",
+    "node_modules/node-addon-api/**/*",
+    "node_modules/ws/**/*",
+    "node_modules/nodemailer/**/*"
+  ],
+  "extraMetadata": {
+    "main": "apps/agent-client-electron/main.mjs"
+  },
+  "asar": false,
+  "npmRebuild": false,
+  "buildDependenciesFromSource": false,
+  "linux": {
+    "target": [
+      {
+        "target": "AppImage",
+        "arch": ["x64"]
+      }
+    ],
+    "category": "Development",
+    "artifactName": "${productName}-${version}-linux-${arch}.${ext}",
+    "icon": "apps/agent-client-electron/build/icon.png"
+  }
+}

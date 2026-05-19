@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terminal Share</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css">
+    <link rel="stylesheet" href="/share.css">
+  </head>
+  <body>
+    <main class="share-app">
+      <header class="share-header">
+        <div>
+          <p class="share-kicker">Terminal Control</p>
+          <h1 id="share-title">只读分享终端</h1>
+          <p id="share-meta">正在校验分享链接...</p>
+        </div>
+        <div class="share-status-row">
+          <span id="share-connection" class="status-pill">未连接</span>
+          <span id="share-session-status" class="status-pill">等待会话</span>
+          <button id="share-history-button" class="ghost" type="button" hidden>更多历史</button>
+        </div>
+      </header>
+
+      <section class="share-terminal-card">
+        <div id="share-loading" class="share-loading">
+          <div class="share-loading-spinner"></div>
+          <p id="share-loading-text">正在连接分享终端...</p>
+        </div>
+        <div id="share-terminal" class="share-terminal"></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+    <script src="/share.js" type="module"></script>
+  </body>
+  </html>

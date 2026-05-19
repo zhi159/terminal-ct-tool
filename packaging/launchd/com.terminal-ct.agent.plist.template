@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.terminal-ct.agent</string>
+
+    <key>WorkingDirectory</key>
+    <string>{{APP_DIR}}</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>{{NODE_BIN}}</string>
+      <string>{{APP_DIR}}/src/agent/index.js</string>
+      <string>--config</string>
+      <string>{{TERMINAL_CT_HOME}}/agent/config.json</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>HOME</key>
+      <string>{{HOME_DIR}}</string>
+      <key>TERMINAL_CT_HOME</key>
+      <string>{{TERMINAL_CT_HOME}}</string>
+    </dict>
+
+    <key>KeepAlive</key>
+    <true/>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>{{TERMINAL_CT_HOME}}/agent/logs/launchd.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>{{TERMINAL_CT_HOME}}/agent/logs/launchd.stderr.log</string>
+  </dict>
+</plist>

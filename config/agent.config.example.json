@@ -1,0 +1,42 @@
+{
+  "server": {
+    "url": "ws://127.0.0.1:3000/ws/agent",
+    "agentToken": "change-me"
+  },
+  "historyLimitBytes": 5242880,
+  "machine": {
+    "machineId": "win11-work",
+    "displayName": "Win11 Work PC",
+    "ownerEmails": [
+      "you@example.com",
+      "teammate@example.com"
+    ]
+  },
+  "identity": {
+    "bootstrapSecret": "",
+    "deviceToken": "",
+    "messageSecret": ""
+  },
+  "ui": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 3080,
+    "maxOpenPanes": 4,
+    "historyPreviewBytes": 65536,
+    "historyPageBytes": 131072
+  },
+  "notes": {
+    "inlineMaxBytes": 8192,
+    "inlineMaxLines": 120,
+    "maxHistoryEntries": 100
+  },
+  "sessionDefaults": {
+    "cols": 140,
+    "rows": 40
+  },
+  "heartbeatMs": 15000,
+  "reconnectDelayMs": 3000,
+  "maxReconnectDelayMs": 30000,
+  "maxReconnectAttempts": 8,
+  "sessions": []
+}
