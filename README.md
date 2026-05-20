@@ -19,9 +19,6 @@ Terminal CT 是一款跨平台远程终端查看与控制工具。
 - Optional end-to-end message encryption
 - 可选端到端消息加密
 
-## windows端client界面
-<img width="1266" height="793" alt="client" src="https://github.com/user-attachments/assets/aec649af-ff10-4ce9-b684-b946670915f6" />
-
 ## Quick Install / 快速安装
 
 ### Linux/macOS Agent (Source) / Linux/macOS 客户端（源码）
